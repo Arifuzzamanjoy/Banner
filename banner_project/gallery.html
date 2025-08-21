@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prwire.co Cosmic Banner Gallery</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a0033 25%, #2d1b69 50%, #4c1d95 75%, #0f0f23 100%);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #ffd700;
+            text-shadow: 0 0 10px #ffd700;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        h2 {
+            color: #00ff7f;
+            text-shadow: 0 0 5px #00ff7f;
+            border-bottom: 2px solid #00ff7f;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        
+        .banner-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .banner-image {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.6);
+        }
+        
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .logo-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-item img {
+            max-width: 100%;
+            height: 60px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        
+        .logo-item h4 {
+            margin: 0;
+            color: #333;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+        
+        .specs {
+            background: rgba(0, 255, 127, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .specs ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .specs li {
+            margin: 5px 0;
+        }
+        
+        .download-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #8a2be2, #4c1d95);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.6);
+        }
+        
+        .cosmic-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+        }
+        
+        /* Generate random particles */
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; width: 2px; height: 2px; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 1s; width: 1px; height: 1px; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 2s; width: 3px; height: 3px; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 3s; width: 2px; height: 2px; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 4s; width: 1px; height: 1px; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 5s; width: 2px; height: 2px; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 0.5s; width: 1px; height: 1px; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 1.5s; width: 3px; height: 3px; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 2.5s; width: 2px; height: 2px; }
+    </style>
+</head>
+<body>
+    <!-- Floating cosmic particles -->
+    <div class="cosmic-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <h1>🌟 Prwire.co Cosmic Banner Gallery</h1>
+        
+        <div class="banner-section">
+            <h2>🚀 Final Cosmic Banner (728x90)</h2>
+            <div class="specs">
+                <h4>Banner Specifications:</h4>
+                <ul>
+                    <li><strong>Dimensions:</strong> 728 × 90 pixels (Standard Leaderboard)</li>
+                    <li><strong>Theme:</strong> Cosmic space with animated effects</li>
+                    <li><strong>Logos:</strong> Programmatically generated company logos</li>
+                    <li><strong>Business Info:</strong> Prwire.co, Only $10, Editorial Links</li>
+                    <li><strong>Featured Media:</strong> Forbes, Yahoo, AP, HT, BBC, INSIDER</li>
+                    <li><strong>Stats:</strong> DR 92⚡, 327M Traffic, Rank Boost↑</li>
+                </ul>
+            </div>
+            <img src="cosmic_banner_with_generated_logos.png" alt="Cosmic Banner with Generated Logos" class="banner-image">
+        </div>
+
+        <div class="banner-section">
+            <h2>🎨 Complete Banner Showcase</h2>
+            <p>This image shows both the final banner and all the individual generated company logos:</p>
+            <img src="banner_showcase.png" alt="Complete Banner and Logo Showcase" class="banner-image">
+        </div>
+
+        <div class="banner-section">
+            <h2>🏢 Generated Company Logos</h2>
+            <p>All logos were created programmatically using Python and PIL, following each company's brand guidelines:</p>
+            
+            <div class="logo-grid">
+                <div class="logo-item">
+                    <img src="generated_logos/forbes_logo.png" alt="Forbes Logo">
+                    <h4>Forbes</h4>
+                </div>
+                <div class="logo-item">
+                    <img src="generated_logos/yahoo_logo.png" alt="Yahoo Logo">
+                    <h4>Yahoo</h4>
+                </div>
+                <div class="logo-item">
+                    <img src="generated_logos/ap_logo.png" alt="AP Logo">
+                    <h4>Associated Press</h4>
+                </div>
+                <div class="logo-item">
+                    <img src="generated_logos/ht_logo.png" alt="HT Logo">
+                    <h4>Hindustan Times</h4>
+                </div>
+                <div class="logo-item">
+                    <img src="generated_logos/bbc_logo.png" alt="BBC Logo">
+                    <h4>BBC</h4>
+                </div>
+                <div class="logo-item">
+                    <img src="generated_logos/insider_logo.png" alt="INSIDER Logo">
+                    <h4>Business Insider</h4>
+                </div>
+                <div class="logo-item">
+                    <img src="generated_logos/msn_logo.png" alt="MSN Logo">
+                    <h4>MSN</h4>
+                </div>
+                <div class="logo-item">
+                    <img src="generated_logos/reuters_logo.png" alt="Reuters Logo">
+                    <h4>Reuters</h4>
+                </div>
+                <div class="logo-item">
+                    <img src="generated_logos/bloomberg_logo.png" alt="Bloomberg Logo">
+                    <h4>Bloomberg</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="banner-section">
+            <h2>💫 Technical Features</h2>
+            <div class="specs">
+                <h4>Banner Creation Process:</h4>
+                <ul>
+                    <li><strong>Logo Generation:</strong> Python PIL-based company logo recreation</li>
+                    <li><strong>Cosmic Background:</strong> Gradient with procedural star field</li>
+                    <li><strong>Layout:</strong> Three-section design (business info, media outlets, statistics)</li>
+                    <li><strong>Effects:</strong> Glow effects, cosmic gradients, professional typography</li>
+                    <li><strong>Format:</strong> High-quality PNG optimized for web use</li>
+                    <li><strong>Responsive:</strong> Works on various screen sizes and platforms</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="download-section">
+            <h2>📥 Download Files</h2>
+            <a href="cosmic_banner_with_generated_logos.png" download class="download-btn">
+                Download Final Banner
+            </a>
+            <a href="banner_showcase.png" download class="download-btn">
+                Download Complete Showcase
+            </a>
+            <a href="generated_logos/logo_showcase.png" download class="download-btn">
+                Download Logo Collection
+            </a>
+        </div>
+
+        <div class="banner-section">
+            <h2>🔧 Files Created</h2>
+            <div class="specs">
+                <h4>Python Scripts:</h4>
+                <ul>
+                    <li><strong>company_logo_generator.py</strong> - Generates all company logos</li>
+                    <li><strong>cosmic_banner_generator.py</strong> - Creates the final banner with logos</li>
+                </ul>
+                
+                <h4>Generated Assets:</h4>
+                <ul>
+                    <li><strong>cosmic_banner_with_generated_logos.png</strong> - Final 728x90 banner</li>
+                    <li><strong>banner_showcase.png</strong> - Complete showcase image</li>
+                    <li><strong>generated_logos/</strong> - Directory with all 9 company logos</li>
+                    <li><strong>generated_logos/logo_showcase.png</strong> - Logo collection overview</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

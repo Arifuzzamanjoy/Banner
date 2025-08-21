@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prwire.co - BHW Animated Banner</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #000;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .banner-container {
+            position: relative;
+            width: 728px;
+            height: 90px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+            border: 2px solid #505070;
+            overflow: hidden;
+            cursor: pointer;
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes borderGlow {
+            0%, 100% { border-color: #505070; }
+            50% { border-color: #808090; }
+        }
+        
+        .banner-content {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            animation: slideShow 6s infinite;
+        }
+        
+        .slide:nth-child(1) { animation-delay: 0s; }
+        .slide:nth-child(2) { animation-delay: 3s; }
+        
+        @keyframes slideShow {
+            0% { opacity: 0; }
+            8.33% { opacity: 1; }
+            41.67% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+        
+        .brand {
+            position: absolute;
+            top: 15px;  /* Pushed down more (matching generator) */
+            left: 35px; /* More to the right (matching generator) */
+            color: white;
+            font-size: 18px;  /* Consistent with generator */
+            font-weight: bold;
+            background: rgba(50, 50, 70, 0.8);
+            padding: 1px 4px;
+            border: 1px solid rgba(80, 80, 100, 0.8);
+            border-radius: 3px;
+        }
+        
+        .main-text {
+            position: absolute;
+            top: 50%;  /* Perfect center */
+            left: 50%;
+            transform: translate(-50%, -60%); /* Adjust for content group centering */
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 22px;  /* Updated to match generator */
+            font-weight: bold;
+            background: rgba(40, 40, 60, 0.8);
+            padding: 4px 8px;
+            border: 1px solid rgba(60, 60, 80, 0.8);
+            border-radius: 4px;
+            text-shadow: 0 0 10px #ffd700;
+            animation: textGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes textGlow {
+            0%, 100% { text-shadow: 0 0 10px #ffd700; }
+            50% { text-shadow: 0 0 20px #ffd700, 0 0 30px #ffd700; }
+        }
+        
+        .price {
+            position: absolute;
+            top: 30px;
+            right: 20px;
+            color: #00ff7f;
+            font-size: 20px;
+            font-weight: bold;
+            background: rgba(0, 100, 0, 0.8);
+            padding: 2px 6px;
+            border: 1px solid rgba(0, 150, 0, 0.8);
+            border-radius: 4px;
+            animation: pricePulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pricePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .logos {
+            position: absolute;
+            top: 50%;  /* Center with main text */
+            left: 50%;
+            transform: translate(-50%, 25%); /* Position below main text */
+            display: flex;
+            gap: 6px;     /* Reduced gap to match generator */
+            align-items: center;
+        }
+        
+        .logo {
+            height: 16px;  /* Reduced height to match generator */
+            background: white;
+            padding: 2px 4px;  /* Reduced padding */
+            font-size: 9px;    /* Slightly smaller font */
+            font-weight: bold;
+            border-radius: 2px;
+        }
+        
+        .stats {
+            position: absolute;
+            top: 50%;  /* Perfect center */
+            left: 50%;
+            transform: translate(-50%, -50%); /* Perfect centering */
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            justify-content: space-between;
+            padding: 0 80px;  /* Add padding for proper spacing */
+        }
+        
+        .traffic {
+            color: #87ceeb;
+            font-size: 18px;  /* Increased as main element */
+            font-weight: bold;
+            background: rgba(0, 40, 60, 0.8);
+            padding: 2px 6px;
+            border: 1px solid rgba(0, 70, 100, 0.8);
+            border-radius: 4px;
+            order: 1;  /* Center position */
+        }
+        
+        .dr {
+            color: #ffd700;
+            font-size: 16px;  /* Slightly smaller as supporting element */
+            font-weight: bold;
+            background: rgba(60, 40, 0, 0.8);
+            padding: 2px 6px;
+            border: 1px solid rgba(100, 70, 0, 0.8);
+            border-radius: 4px;
+            order: 2;  /* Right position */
+        }
+        
+        .authority {
+            position: absolute;
+            top: 50%;  /* Center with other content */
+            left: 50%;
+            transform: translate(-50%, 35%); /* Position below traffic in centered group */
+            color: #ff69b4;
+            font-size: 14px;  /* Slightly smaller for balance */
+            font-weight: bold;
+            background: rgba(40, 0, 40, 0.8);
+            padding: 2px 8px;
+            border: 1px solid rgba(80, 0, 80, 0.8);
+            border-radius: 4px;
+            animation: authorityPulse 2.5s ease-in-out infinite;
+        }
+        
+        @keyframes authorityPulse {
+            0%, 100% { transform: translate(-50%, 35%) scale(1); }
+            50% { transform: translate(-50%, 35%) scale(1.05); }
+        }
+        
+        .bolt {
+            color: #ffd700;
+            font-size: 20px;
+            animation: boltBounce 1s ease-in-out infinite;
+        }
+        
+        @keyframes boltBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        
+        .info {
+            margin-top: 30px;
+            color: white;
+            text-align: center;
+        }
+        
+        .info h2 {
+            color: #ffd700;
+            margin: 0 0 10px 0;
+        }
+        
+        .info p {
+            margin: 5px 0;
+            color: #ccc;
+        }
+        
+        .banner-container:hover {
+            transform: scale(1.02);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner-container">
+        <div class="banner-content">
+            <!-- Slide 1: Niche Editorial Links -->
+            <div class="slide">
+                <div class="brand">Prwire.co</div>
+                <div class="main-text">Niche Editorial Links</div>
+                <div class="price">Only $10</div>
+                <div class="logos">
+                    <div class="logo">FORBES</div>
+                    <div class="logo">YAHOO</div>
+                    <div class="logo">AP</div>
+                    <div class="logo">BBC</div>
+                    <div class="logo">INSIDER</div>
+                </div>
+            </div>
+            
+            <!-- Slide 2: Statistics -->
+            <div class="slide">
+                <div class="brand">Prwire.co</div>
+                <div class="stats">
+                    <div class="dr">DR 92</div>
+                    <div class="bolt">⚡</div>
+                    <div class="traffic">Traffic Upto 327 Million</div>
+                </div>
+                <div class="authority">Increase Authority • Increase Rank</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="info">
+        <h2>Prwire.co - BHW Animated Banner</h2>
+        <p>BlackHat World themed design with enhanced visibility</p>
+        <p>Two-slide format: 3 seconds per slide</p>
+        <p>Professional BHW styling with strong contrast</p>
+        <p>Optimized for maximum text visibility</p>
+    </div>
+</body>
+</html>

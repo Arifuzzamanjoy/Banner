@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prwire.co - Cosmic Banner Showcase</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@300;400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #0c0c0c, #1a0033, #330066, #000000);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 0;
+        }
+        
+        .header h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FF69B4, #00FFFF);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .header p {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            color: #00FFFF;
+            text-shadow: 0 0 10px #00FFFF;
+        }
+        
+        .banner-section {
+            margin-bottom: 60px;
+            background: rgba(25, 25, 50, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #FFD700;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-description {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            color: #CCCCCC;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .banner-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .banner-frame {
+            background: linear-gradient(135deg, #000000, #1a0033, #330066, #660099, #000000);
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: 
+                0 0 50px rgba(138, 43, 226, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-frame:hover {
+            transform: scale(1.02);
+            box-shadow: 
+                0 0 80px rgba(138, 43, 226, 0.8),
+                inset 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+        
+        .banner-frame img {
+            border-radius: 15px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .banner-info {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .banner-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .spec-item {
+            background: rgba(138, 43, 226, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+        }
+        
+        .spec-label {
+            font-size: 0.9rem;
+            color: #AAAAAA;
+            margin-bottom: 5px;
+        }
+        
+        .spec-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #00FFFF;
+        }
+        
+        .download-section {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4, #45B7D1, #96CEB4);
+            background-size: 400% 400%;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Orbitron', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            animation: gradient-shift 3s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .feature-card {
+            background: rgba(25, 25, 50, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(138, 43, 226, 0.8);
+        }
+        
+        .feature-card:hover::before {
+            transform: rotate(45deg) scale(1.2);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #FFD700;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-description {
+            color: #CCCCCC;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 50%;
+            animation: float 6s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0px) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) translateX(10px) scale(1);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(50px) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .banner-specs {
+                grid-template-columns: 1fr;
+            }
+            
+            .download-section {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        .live-demo {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid rgba(138, 43, 226, 0.5);
+        }
+        
+        .demo-title {
+            color: #00FFFF;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles Background -->
+    <div class="floating-particles"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1>Prwire.co Cosmic Banner Collection</h1>
+            <p>Professional animated banners with cosmic vibe for your marketing needs</p>
+        </header>
+        
+        <!-- Enhanced Banner with Real Logos -->
+        <section class="banner-section">
+            <h2 class="section-title">� Enhanced Banner with Real Extracted Logos</h2>
+            <p class="section-description">Latest version featuring actual logos extracted from your screenshots</p>
+            
+            <div class="live-demo">
+                <div class="demo-title">✨ Live Interactive Demo with Real Logos</div>
+                <iframe src="enhanced_cosmic_banner.html" width="100%" height="450" style="border: none; border-radius: 15px;"></iframe>
+            </div>
+            
+            <div class="banner-info">
+                <div class="banner-specs">
+                    <div class="spec-item">
+                        <div class="spec-label">Real Logos</div>
+                        <div class="spec-value">✅ Extracted</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Brands</div>
+                        <div class="spec-value">6 Media Outlets</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Quality</div>
+                        <div class="spec-value">Auto-Cropped</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Fallback</div>
+                        <div class="spec-value">Smart Text</div>
+                    </div>
+                </div>
+                
+                <div class="download-section">
+                    <a href="enhanced_cosmic_banner.html" class="download-btn" target="_blank">🚀 View Enhanced</a>
+                    <a href="enhanced_cosmic_banner.html" download class="download-btn">💾 Download HTML</a>
+                    <a href="enhanced_cosmic_banner.png" download class="download-btn">🖼️ Download PNG</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Animated Banner -->
+        <section class="banner-section">
+            <h2 class="section-title">🌌 Original Animated Banner</h2>
+            <p class="section-description">Original version with placeholder logos for reference</p>
+            
+            <div class="live-demo">
+                <div class="demo-title">✨ Original Demo</div>
+                <iframe src="cosmic_banner.html" width="100%" height="450" style="border: none; border-radius: 15px;"></iframe>
+            </div>
+            
+            <div class="banner-info">
+                <div class="banner-specs">
+                    <div class="spec-item">
+                        <div class="spec-label">Dimensions</div>
+                        <div class="spec-value">1200 × 400px</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Format</div>
+                        <div class="spec-value">HTML + CSS</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Animation</div>
+                        <div class="spec-value">CSS3 + JavaScript</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Responsive</div>
+                        <div class="spec-value">Yes</div>
+                    </div>
+                </div>
+                
+                <div class="download-section">
+                    <a href="cosmic_banner.html" class="download-btn" target="_blank">🚀 View Live</a>
+                    <a href="cosmic_banner.html" download class="download-btn">💾 Download HTML</a>
+                    <a href="cosmic_banner.png" download class="download-btn">🖼️ Download PNG</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Static Banner -->
+        <section class="banner-section">
+            <h2 class="section-title">🎨 Static Cosmic Banner</h2>
+            <p class="section-description">High-quality static version perfect for print and static displays</p>
+            
+            <div class="banner-container">
+                <div class="banner-frame">
+                    <img src="cosmic_banner.png" alt="Static Cosmic Banner">
+                </div>
+            </div>
+            
+            <div class="banner-info">
+                <div class="banner-specs">
+                    <div class="spec-item">
+                        <div class="spec-label">Dimensions</div>
+                        <div class="spec-value">1200 × 400px</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Format</div>
+                        <div class="spec-value">PNG</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Quality</div>
+                        <div class="spec-value">High-res 300 DPI</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Use Case</div>
+                        <div class="spec-value">Print & Digital</div>
+                    </div>
+                </div>
+                
+                <div class="download-section">
+                    <a href="cosmic_banner.png" download class="download-btn">💾 Download PNG</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Compact Banner -->
+        <section class="banner-section">
+            <h2 class="section-title">📱 Compact Banner</h2>
+            <p class="section-description">Space-efficient version for smaller displays and mobile devices</p>
+            
+            <div class="banner-container">
+                <div class="banner-frame">
+                    <img src="compact_banner.png" alt="Compact Banner">
+                </div>
+            </div>
+            
+            <div class="banner-info">
+                <div class="banner-specs">
+                    <div class="spec-item">
+                        <div class="spec-label">Dimensions</div>
+                        <div class="spec-value">800 × 250px</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Format</div>
+                        <div class="spec-value">PNG</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Mobile-Friendly</div>
+                        <div class="spec-value">Yes</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Use Case</div>
+                        <div class="spec-value">Mobile & Sidebar</div>
+                    </div>
+                </div>
+                
+                <div class="download-section">
+                    <a href="compact_banner.png" download class="download-btn">💾 Download PNG</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Social Media Banner -->
+        <section class="banner-section">
+            <h2 class="section-title">📱 Social Media Banner</h2>
+            <p class="section-description">Perfect dimensions for Facebook, Twitter, and LinkedIn covers</p>
+            
+            <div class="banner-container">
+                <div class="banner-frame">
+                    <img src="social_banner.png" alt="Social Media Banner">
+                </div>
+            </div>
+            
+            <div class="banner-info">
+                <div class="banner-specs">
+                    <div class="spec-item">
+                        <div class="spec-label">Dimensions</div>
+                        <div class="spec-value">1200 × 630px</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Format</div>
+                        <div class="spec-value">PNG</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Platform</div>
+                        <div class="spec-value">Social Media</div>
+                    </div>
+                    <div class="spec-item">
+                        <div class="spec-label">Optimized For</div>
+                        <div class="spec-value">Facebook, Twitter</div>
+                    </div>
+                </div>
+                
+                <div class="download-section">
+                    <a href="social_banner.png" download class="download-btn">💾 Download PNG</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Features -->
+        <section class="banner-section">
+            <h2 class="section-title">✨ Banner Features</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌌</div>
+                    <div class="feature-title">Cosmic Theme</div>
+                    <div class="feature-description">Beautiful space-themed design with starfield backgrounds, gradient effects, and cosmic color schemes</div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Smooth Animations</div>
+                    <div class="feature-description">CSS3-powered animations including floating logos, glowing text, and particle effects</div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-title">Responsive Design</div>
+                    <div class="feature-description">Automatically adapts to different screen sizes and devices for optimal viewing experience</div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <div class="feature-title">Brand Integration</div>
+                    <div class="feature-description">Features logos from Forbes, Yahoo, BBC, MSN, and other popular media outlets</div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <div class="feature-title">Easy Integration</div>
+                    <div class="feature-description">Simple HTML/CSS code that can be easily embedded into any website or platform</div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <div class="feature-title">Performance Optimized</div>
+                    <div class="feature-description">Lightweight code with smooth 60fps animations that won't slow down your website</div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.querySelector('.floating-particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Initialize particles
+        createParticles();
+        
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add hover effects to banner frames
+        document.querySelectorAll('.banner-frame').forEach(frame => {
+            frame.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02) rotateY(5deg)';
+            });
+            
+            frame.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotateY(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>

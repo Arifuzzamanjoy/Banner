@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prwire.co - 728x90 Cosmic Banner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 728x90 Cosmic Banner Styles */
+        .cosmic-banner {
+            position: relative;
+            width: 728px;
+            height: 90px;
+            background: linear-gradient(135deg, 
+                #0f0f23 0%, 
+                #1a0033 25%, 
+                #2d1b69 50%, 
+                #4c1d95 75%, 
+                #0f0f23 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            font-family: 'Orbitron', Arial, sans-serif;
+            box-shadow: 
+                0 0 20px rgba(138, 43, 226, 0.6),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            animation: cosmic-pulse 4s ease-in-out infinite alternate;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px auto;
+        }
+
+        .cosmic-banner:hover {
+            transform: scale(1.02);
+            box-shadow: 
+                0 0 30px rgba(138, 43, 226, 0.8),
+                inset 0 0 30px rgba(255, 255, 255, 0.15);
+        }
+
+        @keyframes cosmic-pulse {
+            0% { 
+                box-shadow: 0 0 20px rgba(138, 43, 226, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            }
+            100% { 
+                box-shadow: 0 0 35px rgba(138, 43, 226, 0.9), inset 0 0 25px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        /* Cosmic Background Effects */
+        .cosmic-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 40px 70px, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(255, 255, 255, 0.7), transparent),
+                radial-gradient(2px 2px at 130px 80px, rgba(255, 255, 255, 0.4), transparent),
+                radial-gradient(1px 1px at 160px 30px, rgba(255, 255, 255, 0.9), transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: twinkle 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .cosmic-particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.9), transparent);
+            border-radius: 50%;
+            animation: float-particle 6s linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100px) translateX(0px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20px) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Main Content Layout */
+        .banner-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding: 8px 12px;
+            gap: 12px;
+        }
+
+        /* Business Section (Left) */
+        .business-section {
+            flex: 0 0 140px;
+            color: white;
+        }
+
+        .business-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: #ffd700;
+            text-shadow: 
+                0 0 5px #ffd700,
+                0 0 10px #ffd700;
+            animation: glow-title 2s ease-in-out infinite alternate;
+            margin-bottom: 2px;
+        }
+
+        @keyframes glow-title {
+            0% { 
+                text-shadow: 0 0 5px #ffd700, 0 0 10px #ffd700;
+            }
+            100% { 
+                text-shadow: 0 0 10px #ffd700, 0 0 15px #ffd700, 0 0 20px #ffa500;
+            }
+        }
+
+        .business-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #00ff7f;
+            text-shadow: 0 0 8px #00ff7f;
+            animation: pulse-price 1.5s ease-in-out infinite;
+            margin-bottom: 2px;
+        }
+
+        @keyframes pulse-price {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .business-description {
+            font-size: 9px;
+            color: #e5e7eb;
+            line-height: 1.2;
+            text-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Media Section (Center) */
+        .media-section {
+            flex: 1;
+            text-align: center;
+        }
+
+        .media-header {
+            font-size: 11px;
+            color: #d1d5db;
+            margin-bottom: 6px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+        }
+
+        .logos-container {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .logo-item {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            min-width: 45px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: logo-float 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Individual logo colors matching the reference */
+        .logo-item:nth-child(1) { 
+            background-color: #1e3a8a; 
+            color: #ffffff; 
+            animation-delay: 0s; 
+        }
+        .logo-item:nth-child(2) { 
+            background-color: #7c3aed; 
+            color: #ffffff; 
+            animation-delay: 0.2s; 
+        }
+        .logo-item:nth-child(3) { 
+            background-color: #ffffff; 
+            color: #000000; 
+            border: 1px solid #ccc;
+            animation-delay: 0.4s; 
+        }
+        .logo-item:nth-child(4) { 
+            background-color: #06b6d4; 
+            color: #ffffff; 
+            animation-delay: 0.6s; 
+        }
+        .logo-item:nth-child(5) { 
+            background-color: #000000; 
+            color: #ffffff; 
+            animation-delay: 0.8s; 
+        }
+        .logo-item:nth-child(6) { 
+            background-color: #0ea5e9; 
+            color: #ffffff; 
+            animation-delay: 1s; 
+        }
+
+        .logo-item::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                rgba(138, 43, 226, 0.4), 
+                rgba(255, 215, 0, 0.3), 
+                rgba(0, 255, 127, 0.3),
+                rgba(138, 43, 226, 0.4));
+            border-radius: 8px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo-item:hover::before {
+            opacity: 1;
+            animation: border-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes border-glow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes logo-float {
+            0%, 100% { 
+                transform: translateY(0px) scale(1);
+                box-shadow: 0 0 5px rgba(138, 43, 226, 0.3);
+            }
+            50% { 
+                transform: translateY(-2px) scale(1.02);
+                box-shadow: 0 0 10px rgba(138, 43, 226, 0.6);
+            }
+        }
+
+        .logo-item:hover {
+            transform: scale(1.1) !important;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.9) !important;
+        }
+
+        /* Stats Section (Right) */
+        .stats-section {
+            flex: 0 0 120px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .stat-value {
+            font-size: 12px;
+            font-weight: 900;
+            color: #ffd700;
+            text-shadow: 0 0 5px #ffd700;
+        }
+
+        .stat-icon {
+            font-size: 14px;
+            animation: icon-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes icon-glow {
+            0% { 
+                text-shadow: 0 0 5px currentColor;
+                transform: scale(1);
+            }
+            100% { 
+                text-shadow: 0 0 10px currentColor, 0 0 15px currentColor;
+                transform: scale(1.1);
+            }
+        }
+
+        /* Authority stat styling */
+        .stats-section .stat-item:first-child {
+            color: #ffd700;
+        }
+
+        /* Traffic stat styling */
+        .stats-section .stat-item:nth-child(2) {
+            color: #00ff7f;
+        }
+
+        .stats-section .stat-item:nth-child(2) .stat-value {
+            color: #00ff7f;
+            text-shadow: 0 0 5px #00ff7f;
+        }
+
+        /* Rank boost styling */
+        .stats-section .stat-item:last-child {
+            color: #ff4500;
+        }
+
+        /* Cosmic Overlay */
+        .cosmic-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                rgba(138, 43, 226, 0.1) 0%,
+                transparent 20%,
+                transparent 80%,
+                rgba(138, 43, 226, 0.1) 100%);
+            pointer-events: none;
+            animation: cosmic-sweep 4s ease-in-out infinite;
+        }
+
+        @keyframes cosmic-sweep {
+            0% {
+                background: linear-gradient(90deg, 
+                    rgba(138, 43, 226, 0.1) 0%,
+                    transparent 20%,
+                    transparent 80%,
+                    rgba(138, 43, 226, 0.1) 100%);
+            }
+            50% {
+                background: linear-gradient(90deg, 
+                    transparent 0%,
+                    rgba(138, 43, 226, 0.2) 40%,
+                    rgba(138, 43, 226, 0.2) 60%,
+                    transparent 100%);
+            }
+            100% {
+                background: linear-gradient(90deg, 
+                    rgba(138, 43, 226, 0.1) 0%,
+                    transparent 20%,
+                    transparent 80%,
+                    rgba(138, 43, 226, 0.1) 100%);
+            }
+        }
+
+        /* Demo page styles */
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #0c0c0c, #1a0033, #000000);
+            font-family: 'Orbitron', Arial, sans-serif;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .demo-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ffd700, #ffa500, #ff69b4, #00ffff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .demo-description {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #cccccc;
+        }
+
+        .banner-showcase {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(25, 25, 50, 0.3);
+            border-radius: 20px;
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .specs {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            margin-top: 40px;
+        }
+
+        .specs h3 {
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .specs ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .specs li {
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid #8a2be2;
+        }
+
+        .specs strong {
+            color: #00ff7f;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .cosmic-banner {
+                width: 320px;
+                height: 50px;
+            }
+            
+            .banner-content {
+                padding: 4px 8px;
+                gap: 6px;
+            }
+            
+            .business-section {
+                flex: 0 0 80px;
+            }
+            
+            .business-title {
+                font-size: 12px;
+            }
+            
+            .business-price {
+                font-size: 10px;
+            }
+            
+            .business-description {
+                font-size: 7px;
+            }
+            
+            .media-header {
+                font-size: 8px;
+            }
+            
+            .logo-item {
+                padding: 2px 4px;
+                font-size: 8px;
+                min-width: 30px;
+                height: 16px;
+            }
+            
+            .stats-section {
+                flex: 0 0 80px;
+                gap: 4px;
+            }
+            
+            .stat-label {
+                font-size: 7px;
+            }
+            
+            .stat-value {
+                font-size: 9px;
+            }
+            
+            .stat-icon {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1 class="demo-title">Prwire.co - 728×90 Cosmic Banner</h1>
+        <p class="demo-description">Standard leaderboard banner with cosmic theme, exactly matching your reference layout</p>
+        
+        <div class="banner-showcase">
+            <!-- 728x90 Cosmic Banner -->
+            <div class="cosmic-banner">
+                <!-- Cosmic Background -->
+                <div class="cosmic-background"></div>
+                
+                <!-- Floating Particles -->
+                <div class="cosmic-particle" style="left: 10%; top: 20%; width: 2px; height: 2px; animation-delay: 0s;"></div>
+                <div class="cosmic-particle" style="left: 25%; top: 60%; width: 1px; height: 1px; animation-delay: 1s;"></div>
+                <div class="cosmic-particle" style="left: 45%; top: 30%; width: 3px; height: 3px; animation-delay: 2s;"></div>
+                <div class="cosmic-particle" style="left: 65%; top: 70%; width: 2px; height: 2px; animation-delay: 3s;"></div>
+                <div class="cosmic-particle" style="left: 80%; top: 40%; width: 1px; height: 1px; animation-delay: 4s;"></div>
+                <div class="cosmic-particle" style="left: 90%; top: 15%; width: 2px; height: 2px; animation-delay: 5s;"></div>
+
+                <!-- Main Content Container -->
+                <div class="banner-content">
+                    <!-- Left Section - Business Info -->
+                    <div class="business-section">
+                        <div class="business-title">Prwire.co</div>
+                        <div class="business-price">Only $10</div>
+                        <div class="business-description">
+                            Editorial Links<br />
+                            from Popular<br />
+                            Sites
+                        </div>
+                    </div>
+
+                    <!-- Center Section - Premium Media Outlets -->
+                    <div class="media-section">
+                        <div class="media-header">Premium Media Outlets</div>
+                        <div class="logos-container">
+                            <div class="logo-item">Forbes</div>
+                            <div class="logo-item">yahoo!</div>
+                            <div class="logo-item">AP</div>
+                            <div class="logo-item">HT</div>
+                            <div class="logo-item">BBC</div>
+                            <div class="logo-item">INSIDER</div>
+                        </div>
+                    </div>
+
+                    <!-- Right Section - Stats -->
+                    <div class="stats-section">
+                        <div class="stat-item">
+                            <div class="stat-label">DR 92</div>
+                            <div class="stat-icon">⚡</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">327M</div>
+                            <div class="stat-label">Traffic<br />Upto</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">↑</div>
+                            <div class="stat-label">Rank<br />Boost</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cosmic Overlay Effects -->
+                <div class="cosmic-overlay"></div>
+            </div>
+        </div>
+
+        <div class="specs">
+            <h3>Banner Specifications</h3>
+            <ul>
+                <li><strong>Dimensions:</strong> 728 × 90 pixels (IAB Standard Leaderboard)</li>
+                <li><strong>Layout:</strong> Matches your reference design exactly</li>
+                <li><strong>Theme:</strong> Cosmic space design with starfield background</li>
+                <li><strong>Logos:</strong> Forbes, Yahoo, AP, HT, BBC, Insider (styled as in reference)</li>
+                <li><strong>Animations:</strong> Floating particles, glowing effects, hover interactions</li>
+                <li><strong>Responsive:</strong> Automatically adapts to mobile devices (320×50)</li>
+                <li><strong>Technology:</strong> Pure HTML5 + CSS3 (no JavaScript required)</li>
+                <li><strong>Performance:</strong> Lightweight and fast loading</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Add dynamic particle generation
+        function createMoreParticles() {
+            const banner = document.querySelector('.cosmic-banner');
+            const particleCount = 15;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'cosmic-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 2 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                banner.appendChild(particle);
+            }
+        }
+
+        // Initialize additional particles
+        createMoreParticles();
+
+        // Add click effect to banner
+        document.querySelector('.cosmic-banner').addEventListener('click', function() {
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = '';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
